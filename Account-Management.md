@@ -1,4 +1,4 @@
-##  Frequently Asked Questions
+##  Account Management
 
 RadonDB MySQL uses [xenoncli](https://github.com/radondb/xenon/blob/master/docs/xenoncli_commands.md#2-mysql-operation) to complete account management operations.
 
@@ -59,7 +59,7 @@ RadonDB MySQL uses [xenoncli](https://github.com/radondb/xenon/blob/master/docs/
     xenoncli mysql changepassword <userName> <Host> <NewPassword>
     ```
 
-## 常见问题
+## 用户帐号问题
 
 RadonDB MySQL 使用 [xenoncli](https://github.com/radondb/xenon/blob/master/docs/xenoncli_commands.md#2-mysql-operation) 完成账户管理操作。
 
