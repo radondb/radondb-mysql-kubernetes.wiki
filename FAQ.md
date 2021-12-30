@@ -5,17 +5,17 @@ If you have a question that isn't listed below, please create an issue and we wi
 
 ---
 
-##  Q: Account Management
+## Account Management
 
 RadonDB MySQL uses [xenoncli](https://github.com/radondb/xenon/blob/master/docs/xenoncli_commands.md#2-mysql-operation) to complete account management operations.
 
-### 1. How to use root account?
+### Q: How to use root account?
 
     For helm version(source of qke appstore or charts/helm), you should do as steps:
     1. set `allowEmptyRootPassword` to false.
     2. cancel the comment of `mysqlRootPassword` and set the password.
 
-### 2. How to create a new super account?
+### Q: How to create a new super account?
 
     After the cluster is deployed, enter the xenon container of any node and execute the following command.
 
@@ -33,7 +33,7 @@ RadonDB MySQL uses [xenoncli](https://github.com/radondb/xenon/blob/master/docs/
     +------------------------------------------------------------------+
     ```
 
-### 3. How to create a new normal account with privileges?
+### Q: How to create a new normal account with privileges?
 
     enter the xenon container of any node and execute the following command.
     
@@ -51,7 +51,7 @@ RadonDB MySQL uses [xenoncli](https://github.com/radondb/xenon/blob/master/docs/
     ```
 
 
-### 4. How to drop account?
+### Q: How to drop account?
 
     enter the xenon container of any node and execute the following command.
 
@@ -59,7 +59,7 @@ RadonDB MySQL uses [xenoncli](https://github.com/radondb/xenon/blob/master/docs/
     $ xenoncli mysql dropuser <userName> <Host>
     ```
 
-### 5. How to changepassword?
+### Q: How to changepassword?
 
     enter the xenon container of any node and execute the following command.
 
@@ -67,9 +67,9 @@ RadonDB MySQL uses [xenoncli](https://github.com/radondb/xenon/blob/master/docs/
     $ xenoncli mysql changepassword <userName> <Host> <NewPassword>
     ```
 
-## Q: Version Upgrade
+## Version Upgrade
 
-### 1. How to install the specified version？
+### Q: How to install the specified version？
 
 |CHART VERSION|APP VERSION|
 |-|-|
@@ -83,7 +83,7 @@ helm repo add radondb https://radondb.github.io/radondb-mysql-kubernetes/
 helm insatll demo radondb/mysql-operator --version 0.1.0                   
 ```
 
-### 2. How to upgrade the cluster version？
+### Q: How to upgrade the cluster version？
 
 Example for upgrading `v2.1.0` to the `latest` version.
 
@@ -112,3 +112,8 @@ Example for upgrading `v2.1.0` to the `latest` version.
     $ kubectl apply -f https://raw.githubusercontent.com/radondb/radondb-mysql- 
     $ kubernetes/main/config/samples/mysql_v1alpha1_mysqlcluster.yaml
     ```
+## Kernel Version
+
+### Q: What is the kernel version of RadonDB MySQL？
+
+The version of RadonDB MySQl kernel is **5.7.33**.
