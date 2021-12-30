@@ -19,13 +19,13 @@ RadonDB MySQL uses [xenoncli](https://github.com/radondb/xenon/blob/master/docs/
 
     After the cluster is deployed, enter the xenon container of any node and execute the following command.
 
-    ```
+    ```shell
     // SSL should be YES or NO.
-    xenoncli mysql createsuperuser <userName> <Host> <PassWord> <SSL>
+    $ xenoncli mysql createsuperuser <userName> <Host> <PassWord> <SSL>
     ```
     The super account authorization information is as follows:
 
-    ```
+    ```test
     +------------------------------------------------------------------+
     | Grants for testSuper@%                                           |
     +------------------------------------------------------------------+
@@ -39,14 +39,15 @@ RadonDB MySQL uses [xenoncli](https://github.com/radondb/xenon/blob/master/docs/
     
     only create.
 
-    ```
-    xenoncli mysql createuser <userName> <Host> <PassWord> <SSL>
+    ```shell
+    $ xenoncli mysql createuser <userName> <Host> <PassWord> <SSL>
     ```
 
     create with privileges.
-    ```
+
+    ```shell
     //privs: for example:SELECT,CREATE(comma-separated)
-    xenoncli mysql createuserwithgrants --user=<userName> --passwd=<PassWord> --database=<DatabaseName> --table=<TableName> --host=<Host> --privs=<privileges> --ssl=<SSL>
+    $ xenoncli mysql createuserwithgrants --user=<userName> --passwd=<PassWord> --database=<DatabaseName> --table=<TableName> --host=<Host> --privs=<privileges> --ssl=<SSL>
     ```
 
 
@@ -54,75 +55,60 @@ RadonDB MySQL uses [xenoncli](https://github.com/radondb/xenon/blob/master/docs/
 
     enter the xenon container of any node and execute the following command.
 
-    ```
-    xenoncli mysql dropuser <userName> <Host>
+    ```shell
+    $ xenoncli mysql dropuser <userName> <Host>
     ```
 
 ### 5. How to changepassword?
 
     enter the xenon container of any node and execute the following command.
 
-    ```
-    xenoncli mysql changepassword <userName> <Host> <NewPassword>
-    ```
-
-## 用户帐号问题
-
-RadonDB MySQL 使用 [xenoncli](https://github.com/radondb/xenon/blob/master/docs/xenoncli_commands.md#2-mysql-operation) 完成账户管理操作。
-
-### 1. **如何使用root账号？**
-
-    对于 helm 版本(通过 qke appstore 或 charts/helm 安装），您应该按照以下步骤操作：
-
-    1. 将 `allowEmptyRootPassword` 设置为 false。
-
-    2. 取消`mysqlRootPassword`的注释并设置密码。
-
-### 2. **如何创建一个新的超级账号？**
-
-    集群部署成功后，进入任意节点的 xenon 容器，执行如下命令。
-
-    ```
-    // SSL 应该是 YES 或 NO。
-    xenoncli mysql createsuperuser <userName> <Host> <PassWord> <SSL>
+    ```shell
+    $ xenoncli mysql changepassword <userName> <Host> <NewPassword>
     ```
 
-    超级账号授权信息如下：
-    ```
-    +------------------------------------------------------------------+
-    | Grants for testSuper@%                                           |
-    +------------------------------------------------------------------+
-    | GRANT ALL PRIVILEGES ON *.* TO 'testSuper'@'%' WITH GRANT OPTION |
-    +------------------------------------------------------------------+
-    ```
+## Version Upgrade
 
-### 3. **如何新建一个普通账号并授权？**
+### 1. How to install the specified version？
 
-    进入任意节点的 xenon 容器，执行以下命令。
+|CHART VERSION|APP VERSION|
+|-|-|
+|0.1.0|v2.1.0|
+|0.1.1|latest|
 
+example for installing version v2.1.0.
+
+```
+helm repo add radondb https://radondb.github.io/radondb-mysql-kubernetes/
+helm insatll demo radondb/mysql-operator --version 0.1.0                   
+```
+
+### 2. How to upgrade the cluster version？
+
+Example for upgrading `v2.1.0` to the `latest` version.
+
+1. Update operator
+
+   ```shell
+   $ helm repo update
+   $ helm upgrade demo radondb/mysql-operator --version 0.1.1
+   ```
+
+2.  Apply new CRD
+
+    Use `latest` version code.
+
+    ```shell
+    $ kubectl apply -f https://raw.githubusercontent.com/radondb/radondb-mysql-kubernetes/main/charts/mysql-operator/crds/mysql.radondb.com_mysqlclusters.yaml
     ```
-    // 只创建
-    xenoncli mysql createuser <userName> <Host> <PassWord> <SSL>
-    ```
+    
+    > **Notices**
+    >
+    > If the CRD between the two versions does not change, this step is not required.
 
-    ```
-    // 创建并授权
-    // privs 示例：SELECT,CREATE(逗号分隔)
-    xenoncli mysql createuserwithgrants --user=<userName> --passwd=<PassWord> --database=<DatabaseName> --table= 
-   <TableName> --host=<Host> --privs=<privileges> --ssl=< SSL>
-    ```
+3.  Apply new CR
 
-### 4. **如何删除账号？**
-
-    进入任意节点的 xenon 容器，执行以下命令。
-
-    ```
-    xenoncli mysql dropuser <userName> <Host>
-    ```
-### 5. **如何更改密码？** 
-
-    进入任意节点的 xenon 容器，执行以下命令。
-
-    ```
-    xenoncli mysql changepassword <userName> <Host> <NewPassword>
+    ```shell
+    $ kubectl apply -f https://raw.githubusercontent.com/radondb/radondb-mysql- 
+    $ kubernetes/main/config/samples/mysql_v1alpha1_mysqlcluster.yaml
     ```
