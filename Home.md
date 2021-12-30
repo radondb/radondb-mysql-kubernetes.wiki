@@ -4,7 +4,7 @@
 
 ---
 
-## 📖 Introduction
+## 📖  Introduction
 
 [RadonDB MySQL](https://github.com/radondb/radondb-mysql-kubernetes) is an open-source, cloud-native, highly availability cluster solutions based on [MySQL](https://MySQL.org). With the Raft protocol，RadonDB MySQL provides faster failover performance without losing any transactions.
 
