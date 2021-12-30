@@ -1,7 +1,6 @@
 ## Operator
 
 > **Notices**
-> 
 > The operator version is recommended firstly.
 
 - [Deploy RadonDB MySQL on Kubernetes](/docs/kubernetes/deploy_radondb-mysql_operator_on_k8s.md)
