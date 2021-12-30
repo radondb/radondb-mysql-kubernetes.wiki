@@ -5,7 +5,7 @@ If you have a question that isn't listed below, please create an issue and we wi
 
 ---
 
-##  Account Management
+##  Q: Account Management
 
 RadonDB MySQL uses [xenoncli](https://github.com/radondb/xenon/blob/master/docs/xenoncli_commands.md#2-mysql-operation) to complete account management operations.
 
@@ -67,7 +67,7 @@ RadonDB MySQL uses [xenoncli](https://github.com/radondb/xenon/blob/master/docs/
     $ xenoncli mysql changepassword <userName> <Host> <NewPassword>
     ```
 
-## Version Upgrade
+## Q: Version Upgrade
 
 ### 1. How to install the specified version？
 
