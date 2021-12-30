@@ -10,17 +10,19 @@ Welcome to the radondb-mysql-kubernetes wiki!
 
 * Q&A
     
-      [FAQ](https://github.com/radondb/radondb-mysql-kubernetes/wiki/FAQ)
+  [FAQ](https://github.com/radondb/radondb-mysql-kubernetes/wiki/FAQ)
 
-      [常见问题](https://github.com/radondb/radondb-mysql-kubernetes/wiki/%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)
+  [常见问题](https://github.com/radondb/radondb-mysql-kubernetes/wiki/%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)
 
 * Deployment
 
-      [Deployment](https://github.com/radondb/radondb-mysql-kubernetes/wiki/Deployment)
+  [Deployment](https://github.com/radondb/radondb-mysql-kubernetes/wiki/Deployment)
 
-      [部署](https://github.com/radondb/radondb-mysql-kubernetes/wiki/%E9%83%A8%E7%BD%B2)
+  [部署](https://github.com/radondb/radondb-mysql-kubernetes/wiki/%E9%83%A8%E7%BD%B2)
 
-* [配置参数](https://github.com/radondb/radondb-mysql-kubernetes/wiki/%E9%85%8D%E7%BD%AE%E5%8F%82%E6%95%B0%E8%AF%B4%E6%98%8E)
+* 配置参数
+
+  [配置参数说明](https://github.com/radondb/radondb-mysql-kubernetes/wiki/%E9%85%8D%E7%BD%AE%E5%8F%82%E6%95%B0%E8%AF%B4%E6%98%8E)
       
 
 
